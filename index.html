@@ -59,16 +59,16 @@ aside{position:absolute;bottom:6vh;left:8vw;color:#d0d9cc;font-size:12px;letter-
 <p>接过一张照片，烤一份双层蛋糕。</p>
 <div id="rail"><div id="bar"></div></div>
 <div class="meta" role="status"><span id="note">正在打开店门</span><span id="ratio"></span></div>
-<p class="hint" id="hint">电脑按 H 查手册，按 P 暂停。手机横竖屏均可。<br>初次需下载约 65 MB，进度保存在当前浏览器。</p>
+<p class="hint" id="hint">电脑按 H 查手册，按 P 暂停。手机横竖屏均可。<br>初次需下载约 66 MB，进度保存在当前浏览器。</p>
 <noscript>请启用 JavaScript 后刷新页面。</noscript>
 <button type="button" id="retry" hidden>重新加载</button>
 </main>
-<aside>手作试玩版&ensp; / &ensp;0.6 &emsp; <a href="credits.txt" target="_blank" rel="noopener">制作与许可</a></aside>
+<aside>手作试玩版&ensp; / &ensp;0.7 &emsp; <a href="credits.txt" target="_blank" rel="noopener">制作与许可</a></aside>
 </div>
 <script src="index.js"></script>
 <script>
 'use strict';
-const config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":0,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":24434416,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":0};
+const config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":0,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":25305596,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":0};
 const node=id=>document.getElementById(id);
 const canvas=node('canvas');
 window.ntTouch=navigator.maxTouchPoints>0 && (matchMedia('(pointer:coarse)').matches || /Android|iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent));
@@ -78,7 +78,7 @@ canvas.addEventListener('selectstart',e=>e.preventDefault());
 if(window.ntTouch){
   document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
   document.addEventListener('touchmove',e=>{if(e.target===canvas)e.preventDefault()},{passive:false});
-  node('hint').innerHTML='横竖屏都能玩。把牛奶拖到碗口，停稳后倒入，松手停。<br>首次约 65 MB，进度保存在当前浏览器。';
+  node('hint').innerHTML='横竖屏都能玩。把牛奶拖到碗口，停稳后倒入，松手停。<br>首次约 66 MB，进度保存在当前浏览器。';
 }
 window.addEventListener('keydown',e=>{if(['Tab','F1','F2'].includes(e.key)&&!e.ctrlKey&&!e.altKey&&!e.metaKey)e.preventDefault()});
 const failed=(error)=>{
@@ -94,7 +94,7 @@ function enter(){
   if(miss.length)return failed('浏览器缺少 '+miss.join('、')+'。建议用新版 Safari、Chrome 或 Edge 打开。');
   const load=node('loading');
   const pack=config.executable+'.pck';
-  const versionedPack=pack+'?v=0.6.0';
+  const versionedPack=pack+'?v=0.7.0';
   config.fileSizes[versionedPack]=config.fileSizes[pack];
   config.canvas=canvas;
   config.onProgress=(current,total)=>{
