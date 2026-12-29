@@ -1,17 +1,17 @@
 <!doctype html>
 <html lang="zh-Hans"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=contain">
 <title>暖糖烘焙坊 · 第一人称烘焙试玩</title>
-<meta name="description" content="一间街角蛋糕店。照客人的照片配料、烘烤、打发、裱花，做出自己的双层蛋糕。电脑键鼠试玩。">
+<meta name="description" content="一间街角蛋糕店。照客人的照片配料、烘烤、打发、裱花，做出自己的双层蛋糕。支持手机横屏触控和电脑键鼠。">
 <meta name="theme-color" content="#092d27">
 <meta property="og:title" content="暖糖烘焙坊 · 第一人称烘焙试玩">
-<meta property="og:description" content="按客人的来图，亲手做个双层蛋糕。电脑键鼠试玩，进度保存在本机。">
+<meta property="og:description" content="按客人的来图，亲手做个双层蛋糕。手机横屏或电脑键鼠，进度保存在当前浏览器。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://weng7654.github.io/nuantang-bakery/shop.webp">
 <link rel="preload" href="shop.webp" as="image">
 <style>
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0b2925;color:#fff3dc;font-family:'Segoe UI','Microsoft YaHei UI','PingFang SC',sans-serif}
-body{overscroll-behavior:none}#canvas{display:block;width:100%;height:100%;outline:0;touch-action:none}#loading{position:fixed;inset:0;display:grid;align-items:center;background:linear-gradient(90deg,rgba(5,31,27,.98),rgba(5,31,27,.76) 31%,rgba(7,21,17,.05) 81%),url('./shop.webp') center center / cover,#0b2925;transition:opacity .48s ease}
+body{overscroll-behavior:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#canvas{display:block;width:100%;height:100%;outline:0;touch-action:none}#loading{position:fixed;inset:0;display:grid;align-items:center;background:linear-gradient(90deg,rgba(5,31,27,.98),rgba(5,31,27,.76) 31%,rgba(7,21,17,.05) 81%),url('./shop.webp') center center / cover,#0b2925;transition:opacity .48s ease}
 #loading.hide{opacity:0;pointer-events:none}
 main{width:min(390px,84vw);margin:0 8vw}
 .logo{display:flex;gap:21px;align-items:center;color:#f9cb80;font-weight:600;font-size:14px;letter-spacing:4.5px;line-height:1.85}
@@ -24,13 +24,37 @@ button{background:#f9cb80;border:none;border-radius:8px;color:#123831;font-size:
 a{color:#e2e8de;text-decoration:none;border-bottom:1px solid #e2e8de66}
 aside{position:absolute;bottom:6vh;left:8vw;color:#d0d9cc;font-size:12px;letter-spacing:1px}
 @media(max-height:500px){.logo,aside,.hint{display:none}h1{font-size:36px}#rail{margin-top:20px}}
+#rotate{display:none;position:fixed;inset:0;background:linear-gradient(180deg,#082923bd,#0d2e28ee 57%,#0b2925),url('./shop.webp') center/cover;text-align:center;align-items:center;justify-content:center;flex-direction:column;z-index:10;padding:8vw}
+#rotate img{width:74px;margin-bottom:22px}#rotate b{font-size:28px;letter-spacing:1.5px}#rotate p{margin-top:10px;color:#d9e8dd;font-size:16px}#rotate svg{margin:23px 0;color:#ffd994;width:118px}
+#rotate small{font-size:13px;letter-spacing:1px;color:#c7dacd}
+@media (orientation:portrait){html.touch #rotate{display:flex}}
+@media(max-height:500px){
+  html.touch main{margin-left:max(7vw,env(safe-area-inset-left));width:min(420px,68vw)}
+  html.touch .hint{display:block;margin-top:16px;font-size:13px;line-height:1.6}
+  html.touch h1{margin:0 0 8px;font-size:clamp(27px,9vh,40px)}
+  html.touch p{margin:5px 0;font-size:14px}
+  html.touch #rail{margin-top:21px}
+  html.touch .meta{font-size:14px}
+}
+@media(max-height:299px){html.touch #hint{display:none}}
 </style>
 <link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 
 </head>
 <body>
-<canvas id="canvas" tabindex="0" aria-label="暖糖烘焙坊游戏区域">请使用支持 WebGL 2.0 的桌面浏览器。</canvas>
+<div id="rotate" role="status">
+  <img src="signet.svg" alt="">
+  <b>暖糖烘焙坊</b>
+  <svg viewBox="0 0 134 112" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4" aria-hidden="true">
+    <g opacity=".35"><rect x="13" y="4" width="49" height="99" rx="9"/><path d="M34 12h7"/></g>
+    <rect x="19" y="54" width="107" height="51" rx="9" fill="#163d34"/><path d="M30 73v13M78 13q25 0 34 26M98 34l15 6 5-15"/>
+  </svg>
+  <b>请把手机横过来</b>
+  <p>左手走动，右手转头<br>点选食材，按住倾倒</p>
+  <small>如无法旋转，请关闭竖屏锁定</small>
+</div>
+<canvas id="canvas" tabindex="0" aria-label="暖糖烘焙坊游戏区域">请使用支持 WebGL 2.0 的浏览器。</canvas>
 <div id="loading">
 <main>
 <div class="logo"><img src="signet.svg" alt=""> <div>NUANTANG<small>PÂTISSERIE</small></div></div>
@@ -38,19 +62,27 @@ aside{position:absolute;bottom:6vh;left:8vw;color:#d0d9cc;font-size:12px;letter-
 <p>接过一张照片，烤一份双层蛋糕。</p>
 <div id="rail"><div id="bar"></div></div>
 <div class="meta" role="status"><span id="note">正在打开店门</span><span id="ratio"></span></div>
-<p class="hint" id="hint">建议使用电脑和鼠标。按 H 查手册，按 P 暂停。<br>初次需下载约 61 MB，进度保存在当前浏览器。</p>
+<p class="hint" id="hint">电脑按 H 查手册，按 P 暂停。手机请横屏。<br>初次需下载约 61 MB，进度保存在当前浏览器。</p>
 <noscript>请启用 JavaScript 后刷新页面。</noscript>
 <button type="button" id="retry" hidden>重新加载</button>
 </main>
-<aside>键鼠试玩版&ensp; / &ensp;0.2 &emsp; <a href="credits.txt" target="_blank" rel="noopener">制作与许可</a></aside>
+<aside>手作试玩版&ensp; / &ensp;0.3 &emsp; <a href="credits.txt" target="_blank" rel="noopener">制作与许可</a></aside>
 </div>
 <script src="index.js"></script>
 <script>
 'use strict';
-const config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":0,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":21104536,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":0};
+const config={"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":0,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":21201664,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":0};
 const node=id=>document.getElementById(id);
 const canvas=node('canvas');
+window.ntTouch=navigator.maxTouchPoints>0 && (matchMedia('(pointer:coarse)').matches || /Android|iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent));
+document.documentElement.classList.toggle('touch',window.ntTouch);
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
+canvas.addEventListener('selectstart',e=>e.preventDefault());
+if(window.ntTouch){
+  document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
+  document.addEventListener('touchmove',e=>{if(e.target===canvas)e.preventDefault()},{passive:false});
+  node('hint').innerHTML='左手走动，右手转头。点食材，按住倾倒。<br>首次约 61 MB，进度保存在当前浏览器。';
+}
 window.addEventListener('keydown',e=>{if(['Tab','F1','F2'].includes(e.key)&&!e.ctrlKey&&!e.altKey&&!e.metaKey)e.preventDefault()});
 const failed=(error)=>{
   console.error(error);
@@ -62,20 +94,24 @@ const failed=(error)=>{
 node('retry').onclick=()=>location.reload();
 function enter(){
   const miss=Engine.getMissingFeatures({threads:false});
-  if(miss.length)return failed('浏览器缺少 '+miss.join('、')+'。建议换用新版 Chrome、Edge 或 Firefox。');
+  if(miss.length)return failed('浏览器缺少 '+miss.join('、')+'。建议用新版 Safari、Chrome 或 Edge 打开。');
   const load=node('loading');
-  if(matchMedia('(pointer:coarse) and (hover:none)').matches){
-    node('hint').textContent='本版需要键盘和鼠标，建议将链接发到电脑上试玩。';
-  }
-  const game=new Engine(config);
-  game.startGame({canvas,onProgress(current,total){
+  const pack=config.executable+'.pck';
+  const versionedPack=pack+'?v=0.3.0';
+  config.fileSizes[versionedPack]=config.fileSizes[pack];
+  config.canvas=canvas;
+  config.onProgress=(current,total)=>{
     if(total>0){
       let ratio=Math.min(100,Math.floor(100*current/total));
       node('bar').style.width=ratio+'%';
       node('ratio').textContent=ratio<100?ratio+'%':'';
       node('note').textContent=ratio<100?'正在装载店面与食材':'已下载，首次准备灯光和材质需要一点时间';
     }
-  }}).then(()=>{
+  };
+  const game=new Engine(config);
+  Promise.all([game.init(config.executable),game.preloadFile(versionedPack,pack)])
+  .then(()=>game.start({args:['--main-pack',pack,...(config.args||[])]}))
+  .then(()=>{
     const ready=()=>{
       load.classList.add('hide');
       setTimeout(()=>load.remove(),550);
@@ -85,7 +121,15 @@ function enter(){
     else window.addEventListener('nt-shop-ready',ready,{once:true});
   }).catch(failed);
 }
-try{enter()}catch(err){failed(err)}
+let started=false;
+function onLayout(){
+  if(started||window.ntTouch && matchMedia('(orientation:portrait)').matches)return;
+  started=true;
+  window.removeEventListener('resize',onLayout);
+  try{enter()}catch(err){failed(err)}
+}
+window.addEventListener('resize',onLayout);
+onLayout();
 </script>
 </body></html>
 
